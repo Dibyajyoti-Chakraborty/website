@@ -1,0 +1,15 @@
+{
+  "name": "Research Projects and Papers",
+  "short_name": "Research Site",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f0e4",
+  "theme_color": "#113c3a",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Research projects social card</title>
+  <desc id="desc">A social sharing card for a research portfolio website.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#113c3a" />
+      <stop offset="52%" stop-color="#1d6967" />
+      <stop offset="100%" stop-color="#d66a2f" />
+    </linearGradient>
+    <radialGradient id="glowOne" cx="18%" cy="20%" r="42%">
+      <stop offset="0%" stop-color="#f4d48b" stop-opacity="0.86" />
+      <stop offset="100%" stop-color="#f4d48b" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowTwo" cx="84%" cy="18%" r="34%">
+      <stop offset="0%" stop-color="#8ad1c7" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#8ad1c7" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#f7f0e4" />
+  <rect x="28" y="28" width="1144" height="574" rx="42" fill="url(#bg)" />
+  <rect x="28" y="28" width="1144" height="574" rx="42" fill="url(#glowOne)" />
+  <rect x="28" y="28" width="1144" height="574" rx="42" fill="url(#glowTwo)" />
+  <text x="96" y="166" fill="#fdf6ed" font-family="'Space Grotesk', Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="6">
+    GITHUB PAGES RESEARCH WEBSITE
+  </text>
+  <text x="96" y="288" fill="#fff8ef" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-weight="700">
+    Research Projects
+  </text>
+  <text x="96" y="372" fill="#fff8ef" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-weight="700">
+    and Papers
+  </text>
+  <text x="96" y="452" fill="#d7ece8" font-family="'Space Grotesk', Arial, sans-serif" font-size="34">
+    Searchable publication archive with CV and media placeholders
+  </text>
+  <g fill="none" stroke="#fff8ef" stroke-opacity="0.24">
+    <path d="M848 128c74 10 131 73 131 149 0 83-69 150-154 150-34 0-66-11-91-30" stroke-width="8" />
+    <path d="M812 190c39 0 71 31 71 70 0 39-32 70-71 70s-71-31-71-70c0-39 32-70 71-70Z" stroke-width="8" />
+    <path d="M902 420 1084 544" stroke-width="10" stroke-linecap="round" />
+  </g>
+</svg>
