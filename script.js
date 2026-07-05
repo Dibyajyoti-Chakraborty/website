@@ -1,3 +1,24 @@
+// Theme toggle (initial theme is applied by the inline script in <head>)
+const themeToggle = document.querySelector(".theme-toggle");
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const current =
+      document.documentElement.getAttribute("data-theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const next = current === "dark" ? "light" : "dark";
+
+    document.documentElement.setAttribute("data-theme", next);
+
+    try {
+      localStorage.setItem("theme", next);
+    } catch (error) {
+      // Storage unavailable (private mode); theme still applies for this page view.
+    }
+  });
+}
+
+// Scroll reveal
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -16,11 +37,12 @@ document.querySelectorAll(".reveal").forEach((element) => {
   observer.observe(element);
 });
 
+// Media lightbox
 const lightbox = document.createElement("div");
 lightbox.className = "media-lightbox";
 lightbox.innerHTML = `
   <div class="media-lightbox-content" role="dialog" aria-modal="true" aria-label="Expanded media view">
-    <button class="media-lightbox-close" type="button" aria-label="Close expanded media">x</button>
+    <button class="media-lightbox-close" type="button" aria-label="Close expanded media">&times;</button>
     <div class="media-lightbox-stage"></div>
   </div>
 `;

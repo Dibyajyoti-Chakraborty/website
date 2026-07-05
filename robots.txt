@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://dibyajyoti-chakraborty.github.io/sitemap.xml

@@ -6,193 +6,379 @@
     <title>Publications | Dibyajyoti Chakraborty</title>
     <meta
       name="description"
-      content="Journal publications and arXiv preprints for Dibyajyoti Chakraborty."
+      content="Publications by Dibyajyoti Chakraborty: journal papers in the Journal of Computational Physics, Physical Review Fluids, CMAME, and Machine Learning: Earth, plus arXiv preprints in scientific machine learning."
     >
+    <link rel="canonical" href="https://dibyajyoti-chakraborty.github.io/publications/">
     <meta name="theme-color" content="#123c3c">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="../styles.css">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.setAttribute("data-theme", stored);
+          } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (error) {}
+      })();
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href="../">Dibyajyoti Chakraborty</a>
-        <nav class="site-nav" aria-label="Primary">
-          <a href="../projects/">Projects</a>
-          <a href="./">Publications</a>
-          <a href="../cv/">CV</a>
-        </nav>
+        <div class="header-tools">
+          <nav class="site-nav" aria-label="Primary">
+            <a href="../projects/">Projects</a>
+            <a href="./" aria-current="page">Publications</a>
+            <a href="../cv/">CV</a>
+          </nav>
+          <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+            <span class="icon-moon" aria-hidden="true">&#9789;</span>
+            <span class="icon-sun" aria-hidden="true">&#9788;</span>
+          </button>
+        </div>
       </header>
 
-      <main class="page-main">
+      <main class="page-main" id="main">
         <section class="section-intro reveal">
           <p class="eyebrow">Publications</p>
-          <h1 class="page-title">Journal publications and preprints</h1>
+          <h1 class="page-title">Publications</h1>
+          <p>
+            Journal papers, conference contributions, and preprints. Also on
+            <a class="text-link" href="https://scholar.google.co.in/citations?user=dQKZrPQAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
+            and <a class="text-link" href="https://orcid.org/0000-0001-9844-1020" target="_blank" rel="noreferrer">ORCID</a>.
+          </p>
         </section>
 
-        <section class="publication-layout">
+        <section class="publication-groups">
           <article class="publication-panel reveal">
-            <h2>Journal Publications</h2>
+            <h2>2026</h2>
             <ol class="publication-list">
               <li>
-                <span class="pub-year">2026</span>
-                <div>
-                  <a
-                    href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:hCrLmN-GePgC"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Binned spectral power loss for improved prediction of chaotic systems
-                  </a>
-                  <p>Journal of Computational Physics</p>
+                <div class="pub-entry">
+                  <div>
+                    <p class="pub-title">
+                      <a href="https://doi.org/10.1016/j.jcp.2026.114866" target="_blank" rel="noreferrer">Binned spectral power loss for improved prediction of chaotic systems</a>
+                    </p>
+                    <p class="pub-authors"><strong>Dibyajyoti Chakraborty</strong>, Arvind T. Mohan, Romit Maulik</p>
+                    <p class="pub-venue"><em class="venue-badge">JCP</em>Journal of Computational Physics 558, 114866 (2026)</p>
+                    <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2502.00472" target="_blank" rel="noreferrer">arXiv</a>
+                    <a href="https://doi.org/10.1016/j.jcp.2026.114866" target="_blank" rel="noreferrer">DOI</a>
+                    <a href="https://github.com/ISCLPurdue/bsp_chaos" target="_blank" rel="noreferrer">Code</a>
+                    <a href="../projects/#binned-spectral-power-loss">Details</a>
+                    </div>
+                    <details class="pub-abstract">
+                      <summary>Abstract</summary>
+                      <p>Forecasting multiscale chaotic dynamical systems, such as turbulent flows, with deep learning remains a formidable challenge due to the spectral bias of neural networks, which hinders the accurate representation of fine-scale structures in long-term predictions. This issue is exacerbated when models are deployed autoregressively, leading to compounding errors and instability. In this work, we introduce a novel approach to mitigate the spectral bias, which we call the Binned Spectral Power (BSP) Loss. The BSP loss is a frequency-domain loss function that adaptively weighs errors in predicting both larger and smaller scales of the dataset. Unlike traditional losses that focus on pointwise misfits, our BSP loss explicitly penalizes deviations in the energy distribution across different scales, promoting stable and physically consistent predictions. We demonstrate that the BSP loss mitigates the well-known problem of spectral bias in deep learning. We further validate our approach for the data-driven high-dimensional time-series forecasting of a range of benchmark chaotic systems, which are typically intractable due to spectral bias, culminating in experiments on canonical turbulent flow benchmarks. Our results demonstrate that the BSP loss significantly improves the stability and spectral accuracy of neural forecasting models without requiring architectural modifications. By directly targeting spectral consistency, our approach paves the way for more robust deep learning models for long-term forecasting of chaotic dynamical systems.</p>
+                    </details>
+                  </div>
+                  <img class="pub-thumb zoomable-media" src="../projects/binned-spectral-power-loss/spec_2D.png" alt="Energy spectra comparison for models trained with the BSP loss" loading="lazy">
                 </div>
               </li>
               <li>
-                <span class="pub-year">2026</span>
-                <div>
-                  <a
-                    href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:bz8QjSJIRt4C"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Multimodal atmospheric super-resolution with deep generative models
-                  </a>
-                  <p>Machine Learning: Earth</p>
+                <div class="pub-entry">
+                  <div>
+                    <p class="pub-title">
+                      <a href="https://doi.org/10.1088/3049-4753/ae286e" target="_blank" rel="noreferrer">Multimodal atmospheric super-resolution with deep generative models</a>
+                    </p>
+                    <p class="pub-authors"><strong>Dibyajyoti Chakraborty</strong>, Haiwen Guan, Jason Stock, Troy Arcomano, Guido Cervone, Romit Maulik</p>
+                    <p class="pub-venue"><em class="venue-badge">ML: Earth</em>Machine Learning: Earth 2(1) (2026) &middot; open access</p>
+                    <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2506.22780" target="_blank" rel="noreferrer">arXiv</a>
+                    <a href="https://doi.org/10.1088/3049-4753/ae286e" target="_blank" rel="noreferrer">DOI</a>
+                    <a href="../projects/#multimodal-atmospheric-super-resolution">Details</a>
+                    </div>
+                    <details class="pub-abstract">
+                      <summary>Abstract</summary>
+                      <p>Score-based diffusion modeling is a generative machine learning algorithm that can be used to sample from complex distributions. They achieve this by learning a score function, i.e., the gradient of the log-probability density of the data, and reversing a noising process using the same. Once trained, score-based diffusion models not only generate new samples but also enable zero-shot conditioning of the generated samples on observed data. This promises a novel paradigm for data and model fusion, wherein the implicitly learned distributions of pretrained score-based diffusion models can be updated given the availability of online data in a Bayesian formulation. In this article, we apply such a concept to the super-resolution of a high-dimensional dynamical system, given the real-time availability of low-resolution and experimentally observed sparse sensor measurements from multimodal data. Additional analysis on how score-based sampling can be used for uncertainty estimates is also provided. Our experiments are performed for a super-resolution task that generates the ERA5 atmospheric dataset given sparse observations from a coarse-grained representation of the same and/or from unstructured experimental observations of the IGRA radiosonde dataset. We demonstrate accurate recovery of the high dimensional state given multiple sources of low-fidelity measurements. We also discover that the generative model can balance the influence of multiple dataset modalities during spatiotemporal reconstructions.</p>
+                    </details>
+                  </div>
+                  <img class="pub-thumb zoomable-media" src="../projects/multimodal-atmospheric-super-resolution/SR_0.png" alt="Super-resolved 2m temperature field compared with truth" loading="lazy">
                 </div>
               </li>
               <li>
-                <span class="pub-year">2025</span>
-                <div>
-                  <a
-                    href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:86PQX7AUzd4C"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Differentiable turbulence: Closure as a partial differential equation constrained optimization
-                  </a>
-                  <p>Physical Review Fluids</p>
+                <div class="pub-entry">
+                  <div>
+                    <p class="pub-title">
+                      <a href="https://arxiv.org/abs/2603.12635" target="_blank" rel="noreferrer">Adaptive Diffusion Posterior Sampling for Data and Model Fusion of Complex Nonlinear Dynamical Systems</a>
+                    </p>
+                    <p class="pub-authors"><strong>Dibyajyoti Chakraborty</strong>, Hojin Kim, Romit Maulik</p>
+                    <p class="pub-venue"><em class="venue-badge">Preprint</em>arXiv:2603.12635</p>
+                    <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2603.12635" target="_blank" rel="noreferrer">arXiv</a>
+                    <a href="https://github.com/ISCLPurdue/chaos_gen" target="_blank" rel="noreferrer">Code</a>
+                    <a href="../projects/#adaptive-diffusion-posterior-sampling">Details</a>
+                    </div>
+                    <details class="pub-abstract">
+                      <summary>Abstract</summary>
+                      <p>High-fidelity numerical simulations of chaotic, high dimensional nonlinear dynamical systems are computationally expensive, necessitating the development of efficient surrogate models. Most surrogate models for such systems are deterministic, for example when neural operators are involved. However, deterministic models often fail to capture the intrinsic distributional uncertainty of chaotic systems. This work presents a surrogate modeling formulation that leverages generative machine learning, where a deep learning diffusion model is used to probabilistically forecast turbulent flows over long horizons. We introduce a multi-step autoregressive diffusion objective that significantly enhances long-rollout stability compared to standard single-step training. To handle complex, unstructured geometries, we utilize a multi-scale graph transformer architecture incorporating diffusion preconditioning and voxel-grid pooling. More importantly, our modeling framework provides a unified platform that also predicts spatiotemporally important locations for sensor placement, either via uncertainty estimates or through an error-estimation module. Finally, the observations of the ground truth state at these dynamically varying sensor locations are assimilated using diffusion posterior sampling requiring no retraining of the surrogate model. We present our methodology on two-dimensional homogeneous and isotropic turbulence and for a flow over a backwards-facing step, demonstrating its utility in forecasting, adaptive sensor placement, and data assimilation for high dimensional chaotic systems.</p>
+                    </details>
+                  </div>
+                  <img class="pub-thumb zoomable-media" src="../projects/adaptive-diffusion-posterior-sampling/different_sampling.png" alt="Comparison of diffusion sampling strategies for turbulent flow" loading="lazy">
                 </div>
               </li>
               <li>
-                <span class="pub-year">2024</span>
-                <div>
-                  <a
-                    href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:anf4URPfarAC"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Divide and conquer: Learning chaotic dynamical systems with multistep penalty neural ordinary differential equations
-                  </a>
-                  <p>Computer Methods in Applied Mechanics and Engineering</p>
+                <div class="pub-entry">
+                  <div>
+                    <p class="pub-title">
+                      <a href="https://arxiv.org/abs/2606.15023" target="_blank" rel="noreferrer">Multiscale Hypersonic Boundary Layer Reconstruction via Spectral Binning and Subdomain-wise Conditional Diffusion</a>
+                    </p>
+                    <p class="pub-authors">Hojin Kim, <strong>Dibyajyoti Chakraborty</strong>, Takahiko Toki, Carlo Scalo, Romit Maulik</p>
+                    <p class="pub-venue"><em class="venue-badge">Preprint</em>arXiv:2606.15023</p>
+                    <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2606.15023" target="_blank" rel="noreferrer">arXiv</a>
+                    <a href="../projects/#hypersonic-boundary-layer">Details</a>
+                    </div>
+                    <details class="pub-abstract">
+                      <summary>Abstract</summary>
+                      <p>We propose a multiscale probabilistic reconstruction framework for hypersonic Couette flow, where near-wall states are inferred from limited top-wall observations using conditional diffusion model. The boundary layer is divided into overlapping wall-normal subdomains, and a single height- and Mach-conditioned Elucidating Diffusion Model (EDM) is trained jointly for M=6,7,8 to sample velocity, density, pressure, and temperature fields conditioned on a top-wall boundary slice. A soft overlap inpainting strategy assembles subdomain predictions into full-volume reconstructions while maintaining inter-subdomain continuity and small-scale variability. To improve the spectral fidelity of the generated fields, we introduce a novel bounded binned spectral power (BSP) loss that preserves high-wavenumber content while remaining numerically stable across the diffusion noise schedule. Validation against direct numerical simulation data shows that the model recovers instantaneous structures, spectra, statistical profiles, correlations, and wall quantities across all training Mach numbers, while providing spatially structured uncertainty estimates. The reconstructed Mach-conditioned profiles also collapse under the Trettel-Larsson transformation, indicating consistency with compressibility scaling. These results establish the domain decomposed conditional diffusion model with a bounded binned spectral loss as an effective probabilistic surrogate for near-wall reconstruction in hypersonic wall-bounded turbulence.</p>
+                    </details>
+                  </div>
+                  <img class="pub-thumb zoomable-media" src="../projects/hypersonic-boundary-layer/couette_iso.jpg" alt="Isosurfaces of turbulent Couette flow structures" loading="lazy">
+                </div>
+              </li>
+              <li>
+                <div class="pub-entry">
+                  <div>
+                    <p class="pub-title">
+                      <a href="https://arxiv.org/abs/2604.23874" target="_blank" rel="noreferrer">Deep Learning of Solver-Aware Turbulence Closures from Nudged LES Dynamics</a>
+                    </p>
+                    <p class="pub-authors">Ashwin Suriyanarayanan, <strong>Dibyajyoti Chakraborty</strong>, Romit Maulik</p>
+                    <p class="pub-venue"><em class="venue-badge">Preprint</em>arXiv:2604.23874</p>
+                    <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2604.23874" target="_blank" rel="noreferrer">arXiv</a>
+                    <a href="../projects/#solver-aware-closures">Details</a>
+                    </div>
+                    <details class="pub-abstract">
+                      <summary>Abstract</summary>
+                      <p>The differentiable physics paradigm may be leveraged as an a-posteriori approach for discovering turbulence closure models by embedding a neural network parameterization directly inside the solver and optimizing it given potentially sparse target data. This addresses a key limitation of a-priori learning where direct numerical simulation (DNS) data is used to approximate the subgrid stress with the assumption of a low-pass filter. Closures trained in this a-priori manner frequently lead to unstable deployments due to the mismatch between the assumed filter and the effect of numerical discretizations and coarse-graining. In comparison, while typically stable during deployment, a-posteriori learning incurs high computational costs due to the need to backpropagate through a large eddy simulation (LES) solver. Furthermore, a-posteriori methods are challenging to apply broadly since they require significant modification of existing solvers. Finally, both approaches are limited when generalization is desired across different numerical schemes with their implicit filtering characteristics. In this work, we present a deep-learning approach for turbulence closure modeling built on the continuous data assimilation framework. Our approach enables the a-priori training of closures using sparsely observed DNS data without modifying or differentiating through the LES solver, while preserving stability during deployment for the recovery of invariant statistics. We focus on the model&#x27;s ability to adapt to different discretizations by explicitly conditioning it on the numerical scheme. We use two- and three-dimensional canonical cases to test our framework and show that the learned correction systematically tracks the discretization error of the coarse solver.</p>
+                    </details>
+                  </div>
+                  <img class="pub-thumb zoomable-media" src="../projects/solver-aware-closures/nudging_schematic.jpg" alt="Nudged LES training schematic" loading="lazy">
+                </div>
+              </li>
+              <li>
+                <div class="pub-entry">
+                  <div>
+                    <p class="pub-title">
+                      <a href="https://arxiv.org/abs/2602.13416" target="_blank" rel="noreferrer">High-Resolution Climate Projections Using Diffusion-Based Downscaling of a Lightweight Climate Emulator</a>
+                    </p>
+                    <p class="pub-authors">Haiwen Guan, <strong>Dibyajyoti Chakraborty</strong>, Moein Darman, Troy Arcomano, Ashesh Chattopadhyay, Romit Maulik</p>
+                    <p class="pub-venue"><em class="venue-badge">Preprint</em>arXiv:2602.13416</p>
+                    <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2602.13416" target="_blank" rel="noreferrer">arXiv</a>
+                    <a href="../projects/#climate-downscaling">Details</a>
+                    </div>
+                    <details class="pub-abstract">
+                      <summary>Abstract</summary>
+                      <p>The proliferation of data-driven models in weather and climate sciences has marked a significant paradigm shift, with advanced models demonstrating exceptional skill in medium-range forecasting. However, these models are often limited by long-term instabilities, climatological drift, and substantial computational costs during training and inference, restricting their broader application for climate studies. Addressing these limitations, Guan et al. (2024) introduced LUCIE, a lightweight, physically consistent climate emulator utilizing a Spherical Fourier Neural Operator (SFNO) architecture. This model is able to reproduce accurate long-term statistics including climatological mean and seasonal variability. However, LUCIE&#x27;s native resolution (~300 km) is inadequate for detailed regional impact assessments. To overcome this limitation, we introduce a deep learning-based downscaling framework, leveraging probabilistic diffusion-based generative models with conditional and posterior sampling frameworks. These models downscale coarse LUCIE outputs to 25 km resolution. They are trained on approximately 14,000 ERA5 timesteps spanning 2000-2009 and evaluated on LUCIE predictions from 2010 to 2020. Model performance is assessed through diverse metrics, including latitude-averaged RMSE, power spectrum, probability density functions and First Empirical Orthogonal Function of the zonal wind. We observe that the proposed approach is able to preserve the coarse-grained dynamics from LUCIE while generating fine-scaled climatological statistics at ~28km resolution.</p>
+                    </details>
+                  </div>
+                  <img class="pub-thumb zoomable-media" src="../projects/climate-downscaling/downscaling_fig1.png" alt="Diffusion-based downscaling of climate emulator output" loading="lazy">
+                </div>
+              </li>
+              <li>
+                <div class="pub-entry">
+                  <div>
+                    <p class="pub-title">
+                      <a href="https://arxiv.org/abs/2602.02830" target="_blank" rel="noreferrer">SC3D: Dynamic and Differentiable Causal Discovery for Temporal and Instantaneous Graphs</a>
+                    </p>
+                    <p class="pub-authors">Sourajit Das, <strong>Dibyajyoti Chakraborty</strong>, Romit Maulik</p>
+                    <p class="pub-venue"><em class="venue-badge">Preprint</em>arXiv:2602.02830</p>
+                    <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2602.02830" target="_blank" rel="noreferrer">arXiv</a>
+                    <a href="../projects/#sc3d-causal-discovery">Details</a>
+                    </div>
+                    <details class="pub-abstract">
+                      <summary>Abstract</summary>
+                      <p>Discovering causal structures from multivariate time series is a key problem because interactions span across multiple lags and possibly involve instantaneous dependencies. Additionally, the search space of the dynamic graphs is combinatorial in nature. In this study, we propose Stable Causal Dynamic Differentiable Discovery (SC3D), a two-stage differentiable framework that jointly learns lag-specific adjacency matrices and, if present, an instantaneous directed acyclic graph (DAG). In Stage 1, SC3D performs edge preselection through node-wise prediction to obtain masks for lagged and instantaneous edges, whereas Stage 2 refines these masks by optimizing a likelihood with sparsity along with enforcing acyclicity on the instantaneous block. Numerical results across synthetic SVAR systems, nonlinear and chaotic benchmarks, nonstationary dynamics and real-world datasets demonstrate that SC3D achieves improved stability and more accurate recovery of both lagged and instantaneous causal structures compared to existing baselines.</p>
+                    </details>
+                  </div>
+                  <img class="pub-thumb zoomable-media" src="../projects/sc3d-causal-discovery/sc3d_pipeline.png" alt="SC3D two-stage causal discovery pipeline" loading="lazy">
                 </div>
               </li>
             </ol>
           </article>
 
           <article class="publication-panel reveal">
-            <h2>arXiv Preprints</h2>
+            <h2>2025</h2>
             <ol class="publication-list">
               <li>
-                <span class="pub-year">2026</span>
-                <div>
-                  <a
-                    href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:8d8msizDQcsC"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Adaptive Diffusion Posterior Sampling for Data and Model Fusion of Complex Nonlinear Dynamical Systems
-                  </a>
-                  <p>arXiv:2603.12635</p>
+                <div class="pub-entry">
+                  <div>
+                    <p class="pub-title">
+                      <a href="https://doi.org/10.1103/PhysRevFluids.10.024605" target="_blank" rel="noreferrer">Differentiable turbulence: Closure as a partial differential equation constrained optimization</a>
+                    </p>
+                    <p class="pub-authors">Varun Shankar, <strong>Dibyajyoti Chakraborty</strong>, Venkatasubramanian Viswanathan, Romit Maulik</p>
+                    <p class="pub-venue"><em class="venue-badge">PRF</em>Physical Review Fluids 10, 024605 (2025)</p>
+                    <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2307.03683" target="_blank" rel="noreferrer">arXiv</a>
+                    <a href="https://doi.org/10.1103/PhysRevFluids.10.024605" target="_blank" rel="noreferrer">DOI</a>
+                    <a href="../projects/#differentiable-turbulence">Details</a>
+                    </div>
+                    <details class="pub-abstract">
+                      <summary>Abstract</summary>
+                      <p>Deep learning is increasingly becoming a promising pathway to improving the accuracy of sub-grid scale (SGS) turbulence closure models for large eddy simulations (LES). We leverage the concept of differentiable turbulence, whereby an end-to-end differentiable solver is used in combination with physics-inspired choices of deep learning architectures to learn highly effective and versatile SGS models for two-dimensional turbulent flow. We perform an in-depth analysis of the inductive biases in the chosen architectures, finding that the inclusion of small-scale non-local features is most critical to effective SGS modeling, while large-scale features can improve pointwise accuracy of the a-posteriori solution field. The velocity gradient tensor on the LES grid can be mapped directly to the SGS stress via decomposition of the inputs and outputs into isotropic, deviatoric, and anti-symmetric components. We see that the model can generalize to a variety of flow configurations, including higher and lower Reynolds numbers and different forcing conditions. We show that the differentiable physics paradigm is more successful than offline, a-priori learning, and that hybrid solver-in-the-loop approaches to deep learning offer an ideal balance between computational efficiency, accuracy, and generalization. Our experiments provide physics-based recommendations for deep-learning based SGS modeling for generalizable closure modeling of turbulence.</p>
+                    </details>
+                  </div>
+                  <img class="pub-thumb zoomable-media" src="../projects/differentiable-turbulence/DT_schematic.png" alt="Differentiable turbulence training schematic" loading="lazy">
                 </div>
               </li>
               <li>
-                <span class="pub-year">2026</span>
-                <div>
-                  <a
-                    href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:4fGpz3EwCPoC"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    High-Resolution Climate Projections Using Diffusion-Based Downscaling of a Lightweight Climate Emulator
-                  </a>
-                  <p>arXiv:2602.13416</p>
+                <div class="pub-entry">
+                  <div>
+                    <p class="pub-title">
+                      <a href="https://arxiv.org/abs/2509.09052" target="_blank" rel="noreferrer">MoWE: A Mixture of Weather Experts</a>
+                    </p>
+                    <p class="pub-authors"><strong>Dibyajyoti Chakraborty</strong>, Romit Maulik, Peter Harrington, Dallas Foster, Mohammad Amin Nabian, Sanjay Choudhry</p>
+                    <p class="pub-venue"><em class="venue-badge">Preprint</em>arXiv:2509.09052</p>
+                    <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2509.09052" target="_blank" rel="noreferrer">arXiv</a>
+                    <a href="https://github.com/NVIDIA/physicsnemo/tree/main/examples/weather/mixture_of_experts" target="_blank" rel="noreferrer">Code</a>
+                    <a href="../projects/#mowe">Details</a>
+                    </div>
+                    <details class="pub-abstract">
+                      <summary>Abstract</summary>
+                      <p>Data-driven weather models have recently achieved state-of-the-art performance, yet progress has plateaued in recent years. This paper introduces a Mixture of Experts (MoWE) approach as a novel paradigm to overcome these limitations, not by creating a new forecaster, but by optimally combining the outputs of existing models. The MoWE model is trained with significantly lower computational resources than the individual experts. Our model employs a Vision Transformer-based gating network that dynamically learns to weight the contributions of multiple &quot;expert&quot; models at each grid point, conditioned on forecast lead time. This approach creates a synthesized deterministic forecast that is more accurate than any individual component in terms of Root Mean Squared Error (RMSE). Our results demonstrate the effectiveness of this method, achieving up to a 10% lower RMSE than the best-performing AI weather model on a 2-day forecast horizon, significantly outperforming individual experts as well as a simple average across experts. This work presents a computationally efficient and scalable strategy to push the state of the art in data-driven weather prediction by making the most out of leading high-quality forecast models.</p>
+                    </details>
+                  </div>
+                  <img class="pub-thumb zoomable-media" src="../projects/mowe-mixture-of-weather-experts/mowe_diagram.png" alt="MoWE architecture diagram" loading="lazy">
                 </div>
               </li>
               <li>
-                <span class="pub-year">2026</span>
-                <div>
-                  <a
-                    href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:LO7wyVUgiFcC"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    SC3D: Dynamic and Differentiable Causal Discovery for Temporal and Instantaneous Graphs
-                  </a>
-                  <p>arXiv:2602.02830</p>
+                <div class="pub-entry">
+                  <div>
+                    <p class="pub-title">
+                      <a href="https://arxiv.org/abs/2511.06609" target="_blank" rel="noreferrer">A Weak Penalty Neural ODE for Learning Chaotic Dynamics from Noisy Time Series</a>
+                    </p>
+                    <p class="pub-authors">Xuyang Li, John Harlim, <strong>Dibyajyoti Chakraborty</strong>, Romit Maulik</p>
+                    <p class="pub-venue"><em class="venue-badge">Preprint</em>arXiv:2511.06609</p>
+                    <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2511.06609" target="_blank" rel="noreferrer">arXiv</a>
+                    <a href="../projects/#weak-penalty-neural-ode">Details</a>
+                    </div>
+                    <details class="pub-abstract">
+                      <summary>Abstract</summary>
+                      <p>The accurate forecasting of complex, high-dimensional dynamical systems from observational data is a fundamental task across numerous scientific and engineering disciplines. A significant challenge arises from noise-corrupted measurements, which severely degrade the performance of data-driven models. In chaotic dynamical systems, where small initial errors amplify exponentially, it is particularly difficult to develop a model from noisy data that achieves short-term accuracy while preserving long-term invariant properties. To overcome this, we consider the weak formulation as a complementary approach to the classical $L2$-loss function for training models of dynamical systems. We empirically verify that the weak formulation, with a proper choice of test function and integration domain, effectively filters noisy data. This insight explains why a weak form loss function is analogous to fitting a model to filtered data and provides a practical way to parameterize the weak form. Subsequently, we demonstrate how this approach overcomes the instability and inaccuracy of standard Neural ODE (NODE) in modeling chaotic systems. Through numerical examples, we show that our proposed training strategy, the Weak Penalty NODE, is computationally efficient, solver-agnostic, and yields accurate and robust forecasts across benchmark chaotic systems and a real-world climate dataset.</p>
+                    </details>
+                  </div>
+                  <img class="pub-thumb zoomable-media" src="../projects/weak-penalty-neural-ode/wpnode_fig1.png" alt="Weak penalty neural ODE method overview" loading="lazy">
+                </div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="publication-panel reveal">
+            <h2>2024</h2>
+            <ol class="publication-list">
+              <li>
+                <div class="pub-entry">
+                  <div>
+                    <p class="pub-title">
+                      <a href="https://doi.org/10.1016/j.cma.2024.117442" target="_blank" rel="noreferrer">Divide and conquer: Learning chaotic dynamical systems with multistep penalty neural ordinary differential equations</a>
+                    </p>
+                    <p class="pub-authors"><strong>Dibyajyoti Chakraborty</strong>, Seung Whan Chung, Troy Arcomano, Romit Maulik</p>
+                    <p class="pub-venue"><em class="venue-badge">CMAME</em>Computer Methods in Applied Mechanics and Engineering 432, 117442 (2024)</p>
+                    <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2407.00568" target="_blank" rel="noreferrer">arXiv</a>
+                    <a href="https://doi.org/10.1016/j.cma.2024.117442" target="_blank" rel="noreferrer">DOI</a>
+                    <a href="../projects/#divide-and-conquer">Details</a>
+                    </div>
+                    <details class="pub-abstract">
+                      <summary>Abstract</summary>
+                      <p>Forecasting high-dimensional dynamical systems is a fundamental challenge in various fields, such as geosciences and engineering. Neural Ordinary Differential Equations (NODEs), which combine the power of neural networks and numerical solvers, have emerged as a promising algorithm for forecasting complex nonlinear dynamical systems. However, classical techniques used for NODE training are ineffective for learning chaotic dynamical systems. In this work, we propose a novel NODE-training approach that allows for robust learning of chaotic dynamical systems. Our method addresses the challenges of non-convexity and exploding gradients associated with underlying chaotic dynamics. Training data trajectories from such systems are split into multiple, non-overlapping time windows. In addition to the deviation from the training data, the optimization loss term further penalizes the discontinuities of the predicted trajectory between the time windows. The window size is selected based on the fastest Lyapunov time scale of the system. Multi-step penalty(MP) method is first demonstrated on Lorenz equation, to illustrate how it improves the loss landscape and thereby accelerates the optimization convergence. MP method can optimize chaotic systems in a manner similar to least-squares shadowing with significantly lower computational costs. Our proposed algorithm, denoted the Multistep Penalty NODE, is applied to chaotic systems such as the Kuramoto-Sivashinsky equation, the two-dimensional Kolmogorov flow, and ERA5 reanalysis data for the atmosphere. It is observed that MP-NODE provide viable performance for such chaotic systems, not only for short-term trajectory predictions but also for invariant statistics that are hallmarks of the chaotic nature of these dynamics.</p>
+                    </details>
+                  </div>
+                  <img class="pub-thumb zoomable-media" src="../projects/divide-and-conquer-chaotic-dynamics/MP_diagram-1.png" alt="Multistep penalty optimization diagram" loading="lazy">
                 </div>
               </li>
               <li>
-                <span class="pub-year">2025</span>
-                <div>
-                  <a
-                    href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:rmuvC79q63oC"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    A Weak Penalty Neural ODE for Learning Chaotic Dynamics from Noisy Time Series
-                  </a>
-                  <p>arXiv:2511.06609</p>
+                <div class="pub-entry">
+                  <div>
+                    <p class="pub-title">
+                      <a href="https://arxiv.org/abs/2410.05572" target="_blank" rel="noreferrer">Improved deep learning of chaotic dynamical systems with multistep penalty losses</a>
+                    </p>
+                    <p class="pub-authors"><strong>Dibyajyoti Chakraborty</strong>, Seung Whan Chung, Ashesh Chattopadhyay, Romit Maulik</p>
+                    <p class="pub-venue"><em class="venue-badge">Best Paper</em>CASML 2024 &middot; First Prize, Best Paper Award &middot; arXiv:2410.05572</p>
+                    <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2410.05572" target="_blank" rel="noreferrer">arXiv</a>
+                    <a href="../projects/#improved-multistep-penalty">Details</a>
+                    </div>
+                    <details class="pub-abstract">
+                      <summary>Abstract</summary>
+                      <p>Predicting the long-term behavior of chaotic systems remains a formidable challenge due to their extreme sensitivity to initial conditions and the inherent limitations of traditional data-driven modeling approaches. This paper introduces a novel framework that addresses these challenges by leveraging the recently proposed multi-step penalty (MP) optimization technique. Our approach extends the applicability of MP optimization to a wide range of deep learning architectures, including Fourier Neural Operators and UNETs. By introducing penalized local discontinuities in the forecast trajectory, we effectively handle the non-convexity of loss landscapes commonly encountered in training neural networks for chaotic systems. We demonstrate the effectiveness of our method through its application to two challenging use-cases: the prediction of flow velocity evolution in two-dimensional turbulence and ocean dynamics using reanalysis data. Our results highlight the potential of this approach for accurate and stable long-term prediction of chaotic dynamics, paving the way for new advancements in data-driven modeling of complex natural phenomena.</p>
+                    </details>
+                  </div>
+                  <img class="pub-thumb zoomable-media" src="../projects/improved-multistep-penalty/mp_losses_fig1.png" alt="Multistep penalty losses applied to neural operators" loading="lazy">
                 </div>
               </li>
               <li>
-                <span class="pub-year">2025</span>
-                <div>
-                  <a
-                    href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:kh2fBNsKQNwC"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    MoWE: A Mixture of Weather Experts
-                  </a>
-                  <p>arXiv:2509.09052</p>
+                <div class="pub-entry no-thumb">
+                  <div>
+                    <p class="pub-title">
+                      <a href="https://arxiv.org/abs/2405.17612" target="_blank" rel="noreferrer">A note on the error analysis of data-driven closure models for large eddy simulations of turbulence</a>
+                    </p>
+                    <p class="pub-authors"><strong>Dibyajyoti Chakraborty</strong>, Shivam Barwey, Hong Zhang, Romit Maulik</p>
+                    <p class="pub-venue"><em class="venue-badge">Preprint</em>arXiv:2405.17612</p>
+                    <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2405.17612" target="_blank" rel="noreferrer">arXiv</a>
+                    </div>
+                    <details class="pub-abstract">
+                      <summary>Abstract</summary>
+                      <p>In this work, we provide a mathematical formulation for error propagation in flow trajectory prediction using data-driven turbulence closure modeling. Under the assumption that the predicted state of a large eddy simulation prediction must be close to that of a subsampled direct numerical simulation, we retrieve an upper bound for the prediction error when utilizing a data-driven closure model. We also demonstrate that this error is significantly affected by the time step size and the Jacobian which play a role in amplifying the initial one-step error made by using the closure. Our analysis also shows that the error propagates exponentially with rollout time and the upper bound of the system Jacobian which is itself influenced by the Jacobian of the closure formulation. These findings could enable the development of new regularization techniques for ML models based on the identified error-bound terms, improving their robustness and reducing error propagation.</p>
+                    </details>
+                  </div>
                 </div>
               </li>
               <li>
-                <span class="pub-year">2024</span>
-                <div>
-                  <a
-                    href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:Ri6SYOTghG4C"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    A note on the error analysis of data-driven closure models for large eddy simulations of turbulence
-                  </a>
-                  <p>arXiv:2405.17612</p>
+                <div class="pub-entry no-thumb">
+                  <div>
+                    <p class="pub-title">
+                      <a href="https://meetings.aps.org/Meeting/DFD24/Session/A15.6" target="_blank" rel="noreferrer">KOopman Operator Learning: A KOOL model for long term stable prediction of dynamical systems</a>
+                    </p>
+                    <p class="pub-authors"><strong>Dibyajyoti Chakraborty</strong>, Conrad S. Ainslie, Derek F. DeSantis, Arvind T. Mohan, Ashesh K. Chattopadhyay, Romit Maulik</p>
+                    <p class="pub-venue"><em class="venue-badge">Talk</em>77th APS Division of Fluid Dynamics Meeting (2024) &middot; Abstract A15.00006</p>
+                    <div class="pub-links">
+                    <a href="https://meetings.aps.org/Meeting/DFD24/Session/A15.6" target="_blank" rel="noreferrer">APS Abstract</a>
+                    </div>
+                    <details class="pub-abstract">
+                      <summary>Abstract</summary>
+                      <p>Long-term stable prediction is crucial for surrogate modeling of dynamical systems. Typical machine learning models are accurate in short ranges but either diverge to infinity or decay and lose dynamics after multiple autoregresisve steps. To address this challenge, we propose a Koopman-based deep learning model that effectively learns the underlying invariant statistics providing improved accuracy and dynamic stability for long-term predictions. We use state-of-the-art deep learning techniques like Adaptive Fourier Neural Operators(AFNOs) for function space approximations and a notably smaller non-linear approximation for the Koopman operator. Moreover, we implement a novel loss function that is used to alternatively learn the function spaces and the Koopman Operator. During inference, the dynamics of the state is governed only by the auto-regressive application of the Koopman operator. We demonstrate the efficacy of our approach using chaotic systems like the Kuramoto Shivashinky equation and 2D turbulence. Furthermore, extensive implementations on climate datasets, showcase its ability to forecast key climate variables with greater precision compared to other machine learning techniques for longer periods of time. We can obtain high stability without using any forcing variables or induced biases. Our results highlights the potential of Koopman-based deep learning models as a powerful tool for enhancing the reliability of long-term climate surrogate models, offering valuable insights for climate science.</p>
+                    </details>
+                  </div>
                 </div>
               </li>
+            </ol>
+          </article>
+
+          <article class="publication-panel reveal">
+            <h2>2022</h2>
+            <ol class="publication-list">
               <li>
-                <span class="pub-year">2024</span>
-                <div>
-                  <a
-                    href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:0izLItjtcgwC"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Improved deep learning of chaotic dynamical systems with multistep penalty losses
-                  </a>
-                  <p>arXiv:2410.05572</p>
-                </div>
-              </li>
-              <li>
-                <span class="pub-year">2022</span>
-                <div>
-                  <a
-                    href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:ClCfbGk0d_YC"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Computing Anti-Derivatives using Deep Neural Networks
-                  </a>
-                  <p>arXiv:2209.09084</p>
+                <div class="pub-entry no-thumb">
+                  <div>
+                    <p class="pub-title">
+                      <a href="https://arxiv.org/abs/2209.09084" target="_blank" rel="noreferrer">Computing Anti-Derivatives using Deep Neural Networks</a>
+                    </p>
+                    <p class="pub-authors"><strong>Dibyajyoti Chakraborty</strong>, Shivasubramanian Gopalakrishnan</p>
+                    <p class="pub-venue"><em class="venue-badge">Preprint</em>arXiv:2209.09084</p>
+                    <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2209.09084" target="_blank" rel="noreferrer">arXiv</a>
+                    <a href="https://github.com/Dibyajyoti-Chakraborty/Deep-Neural-Network-Integration" target="_blank" rel="noreferrer">Code</a>
+                    </div>
+                    <details class="pub-abstract">
+                      <summary>Abstract</summary>
+                      <p>This paper presents a novel algorithm to obtain the closed-form anti-derivative of a function using Deep Neural Network architecture. In the past, mathematicians have developed several numerical techniques to approximate the values of definite integrals, but primitives or indefinite integrals are often non-elementary. Anti-derivatives are necessarily required when there are several parameters in an integrand and the integral obtained is a function of those parameters. There is no theoretical method that can do this for any given function. Some existing ways to get around this are primarily based on either curve fitting or infinite series approximation of the integrand, which is then integrated theoretically. Curve fitting approximations are inaccurate for highly non-linear functions and require a different approach for every problem. On the other hand, the infinite series approach does not give a closed-form solution, and their truncated forms are often inaccurate. We claim that using a single method for all integrals, our algorithm can approximate anti-derivatives to any required accuracy. We have used this algorithm to obtain the anti-derivatives of several functions, including non-elementary and oscillatory integrals. This paper also shows the applications of our method to get the closed-form expressions of elliptic integrals, Fermi-Dirac integrals, and cumulative distribution functions and decrease the computation time of the Galerkin method for differential equations.</p>
+                    </details>
+                  </div>
                 </div>
               </li>
             </ol>
@@ -201,7 +387,13 @@
       </main>
 
       <footer class="site-footer reveal">
-        <p>Built as a static GitHub Pages site.</p>
+        <p>&copy; 2026 Dibyajyoti Chakraborty</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://scholar.google.co.in/citations?user=dQKZrPQAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
+          <a href="https://orcid.org/0000-0001-9844-1020" target="_blank" rel="noreferrer">ORCID</a>
+          <a href="https://github.com/Dibyajyoti-Chakraborty" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/dibyajyoti-chakraborty-296706164/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </nav>
       </footer>
     </div>
 

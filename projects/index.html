@@ -6,243 +6,409 @@
     <title>Projects | Dibyajyoti Chakraborty</title>
     <meta
       name="description"
-      content="Detailed research projects for Dibyajyoti Chakraborty, with figures, videos, and summaries."
+      content="Research projects by Dibyajyoti Chakraborty with figures, videos, and summaries: spectral losses for chaotic systems, diffusion models for the atmosphere, differentiable turbulence, and AI weather forecasting."
     >
+    <link rel="canonical" href="https://dibyajyoti-chakraborty.github.io/projects/">
     <meta name="theme-color" content="#123c3c">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="../styles.css">
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.setAttribute("data-theme", stored);
+          } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (error) {}
+      })();
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href="../">Dibyajyoti Chakraborty</a>
-        <nav class="site-nav" aria-label="Primary">
-          <a href="./">Projects</a>
-          <a href="../publications/">Publications</a>
-          <a href="../cv/">CV</a>
-        </nav>
+        <div class="header-tools">
+          <nav class="site-nav" aria-label="Primary">
+            <a href="./" aria-current="page">Projects</a>
+            <a href="../publications/">Publications</a>
+            <a href="../cv/">CV</a>
+          </nav>
+          <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+            <span class="icon-moon" aria-hidden="true">&#9789;</span>
+            <span class="icon-sun" aria-hidden="true">&#9788;</span>
+          </button>
+        </div>
       </header>
 
-      <main class="page-main">
+      <main class="page-main" id="main">
         <section class="section-intro reveal">
           <p class="eyebrow">Projects</p>
           <h1 class="page-title">Projects</h1>
+          <p>
+            Detailed write-ups of my main research threads, with figures and videos from the papers.
+            Click any image to enlarge it.
+          </p>
         </section>
 
         <section class="detail-stack">
           <article class="detail-card reveal" id="binned-spectral-power-loss">
             <div class="detail-header">
-              <p class="project-topline">2026 · Journal of Computational Physics</p>
-              <h2>Binned Spectral Power Loss</h2>
+              <p class="project-topline">2026 &middot; Journal of Computational Physics</p>
+              <h2><a href="https://doi.org/10.1016/j.jcp.2026.114866" target="_blank" rel="noreferrer">Binned Spectral Power Loss</a></h2>
               <p class="detail-paper">Binned spectral power loss for improved prediction of chaotic systems</p>
+              <p class="detail-authors"><strong>Dibyajyoti Chakraborty</strong>, Arvind T. Mohan, Romit Maulik</p>
             </div>
             <p class="detail-copy">
-              The paper starts from a common problem in chaotic forecasting: neural networks often fit
-              low-frequency structure more easily than high-frequency content, which leads to spectral
-              bias and poorer long-horizon predictions. To address that, it introduces a binned spectral
-              power loss that measures errors across frequency bands rather than only in physical space.
+              Neural networks that forecast chaotic systems fit low-frequency structure more easily than
+              high-frequency content. This spectral bias blurs fine scales, and when models are deployed
+              autoregressively the errors compound until forecasts drift or blow up. The paper introduces
+              the <strong>Binned Spectral Power (BSP) loss</strong>, a frequency-domain objective that bins
+              the power spectrum and penalizes deviations in the energy distribution across scales rather
+              than only pointwise misfits.
             </p>
             <p class="detail-copy">
-              The reported result is more stable forecasting and better spectral fidelity on
-              high-dimensional chaotic systems and turbulent-flow benchmarks. The main conclusion is
-              that loss design alone can materially improve multiscale prediction quality without
-              changing the underlying network architecture.
+              Across benchmark chaotic systems &mdash; from Kuramoto&ndash;Sivashinsky to canonical
+              turbulent flows &mdash; BSP-trained models are markedly more stable and spectrally accurate
+              in long rollouts. The key conclusion: loss design alone can materially improve multiscale
+              prediction quality, with no changes to the underlying architecture.
             </p>
             <div class="gallery-grid">
               <video class="zoomable-media" controls preload="metadata" playsinline src="./binned-spectral-power-loss/comparison_3d.mp4"></video>
-              <img class="zoomable-media" src="./binned-spectral-power-loss/spec_2D.png" alt="Spectral loss figure" loading="lazy">
+              <img class="zoomable-media" src="./binned-spectral-power-loss/spec_2D.png" alt="Energy spectra comparison showing improved spectral fidelity of BSP-trained models" loading="lazy">
             </div>
             <div class="project-actions">
-              <a
-                href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:hCrLmN-GePgC"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Scholar
-              </a>
+              <a href="https://arxiv.org/abs/2502.00472" target="_blank" rel="noreferrer">arXiv</a>
+              <a href="https://doi.org/10.1016/j.jcp.2026.114866" target="_blank" rel="noreferrer">Journal (DOI)</a>
+              <a href="https://github.com/ISCLPurdue/bsp_chaos" target="_blank" rel="noreferrer">Code</a>
             </div>
           </article>
 
           <article class="detail-card reveal" id="multimodal-atmospheric-super-resolution">
             <div class="detail-header">
-              <p class="project-topline">2026 · Machine Learning: Earth</p>
-              <h2>Multimodal Atmospheric Super-Resolution</h2>
+              <p class="project-topline">2026 &middot; Machine Learning: Earth</p>
+              <h2><a href="https://doi.org/10.1088/3049-4753/ae286e" target="_blank" rel="noreferrer">Multimodal Atmospheric Super-Resolution</a></h2>
               <p class="detail-paper">Multimodal atmospheric super-resolution with deep generative models</p>
+              <p class="detail-authors"><strong>Dibyajyoti Chakraborty</strong>, Haiwen Guan, Jason Stock, Troy Arcomano, Guido Cervone, Romit Maulik</p>
             </div>
             <p class="detail-copy">
-              The background for this work is that atmospheric reconstruction often relies on coarse
-              fields or sparse observations, while downstream science needs sharper high-resolution
-              states. The paper uses score-based diffusion modeling to combine low-resolution inputs and
-              sparse sensor observations for atmospheric super-resolution.
+              Atmospheric reconstruction usually starts from coarse model fields or sparse, unstructured
+              observations, while downstream science needs sharp high-resolution states. This work trains a
+              <strong>score-based diffusion model</strong> on ERA5 and then conditions it
+              <strong>zero-shot</strong> &mdash; no retraining &mdash; on whatever observations are
+              available: coarse-grained fields, IGRA radiosonde soundings, or both at once.
             </p>
             <p class="detail-copy">
-              The results show reconstruction of ERA5 atmospheric states from coarse representations and
-              IGRA radiosonde data, together with uncertainty estimates. The main takeaway is that a
-              diffusion-based multimodal framework can fuse heterogeneous observations while preserving
-              fine-scale atmospheric structure.
+              The model accurately recovers high-dimensional atmospheric states from multiple sources of
+              low-fidelity measurements, balances the influence of each data modality during
+              reconstruction, and provides ensemble-based uncertainty estimates &mdash; with visibly lower
+              uncertainty over land where radiosonde coverage is dense.
             </p>
             <div class="gallery-grid">
-              <img class="zoomable-media" src="./multimodal-atmospheric-super-resolution/SR_0.png" alt="Atmospheric super-resolution figure" loading="lazy">
-              <img class="zoomable-media" src="./multimodal-atmospheric-super-resolution/IGRA_temp.png" alt="Temperature comparison figure" loading="lazy">
-              <img class="zoomable-media" src="./multimodal-atmospheric-super-resolution/surface_temp.png" alt="Surface temperature figure" loading="lazy">
+              <img class="zoomable-media" src="./multimodal-atmospheric-super-resolution/SR_0.png" alt="Super-resolved 2m temperature compared with low-resolution input, bicubic baseline, and truth" loading="lazy">
+              <img class="zoomable-media" src="./multimodal-atmospheric-super-resolution/IGRA_temp.png" alt="Reconstruction conditioned on IGRA radiosonde observations with uncertainty" loading="lazy">
+              <img class="zoomable-media" src="./multimodal-atmospheric-super-resolution/surface_temp.png" alt="Surface temperature reconstruction" loading="lazy">
             </div>
             <div class="project-actions">
-              <a
-                href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:bz8QjSJIRt4C"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Scholar
-              </a>
+              <a href="https://arxiv.org/abs/2506.22780" target="_blank" rel="noreferrer">arXiv</a>
+              <a href="https://doi.org/10.1088/3049-4753/ae286e" target="_blank" rel="noreferrer">Journal (DOI)</a>
             </div>
           </article>
 
           <article class="detail-card reveal" id="adaptive-diffusion-posterior-sampling">
             <div class="detail-header">
-              <p class="project-topline">2026 · arXiv</p>
-              <h2>Adaptive Diffusion Posterior Sampling</h2>
+              <p class="project-topline">2026 &middot; arXiv preprint</p>
+              <h2><a href="https://arxiv.org/abs/2603.12635" target="_blank" rel="noreferrer">Adaptive Diffusion Posterior Sampling</a></h2>
               <p class="detail-paper">
                 Adaptive Diffusion Posterior Sampling for Data and Model Fusion of Complex Nonlinear Dynamical Systems
               </p>
+              <p class="detail-authors"><strong>Dibyajyoti Chakraborty</strong>, Hojin Kim, Romit Maulik</p>
             </div>
             <p class="detail-copy">
-              This work is motivated by the difficulty of producing probabilistic long-horizon forecasts
-              for nonlinear turbulent systems while still being able to assimilate new observations.
-              The paper builds a diffusion-based surrogate forecasting framework with a multi-step
-              autoregressive objective to improve rollout stability over long time windows.
+              Deterministic surrogates for turbulence ignore the inherent uncertainty of chaos and cannot
+              easily absorb new sensor measurements. This work builds a <strong>diffusion-model
+              surrogate</strong> with a multi-step autoregressive training objective and a graph
+              transformer backbone that forecasts turbulent flows probabilistically and stays stable over
+              long horizons.
             </p>
             <p class="detail-copy">
-              The reported results include probabilistic forecasting, adaptive sensor placement through
-              uncertainty or error-estimation modules, and data assimilation via diffusion posterior
-              sampling without retraining the surrogate. The conclusion is that generative surrogates
-              can support both forecasting and observation-driven correction in complex flow systems.
+              Beyond forecasting, the framework <strong>identifies the most informative sensor
+              locations</strong> through uncertainty and error-estimation modules, and assimilates those
+              sensor observations into its predictions via diffusion posterior sampling &mdash; all without
+              retraining the surrogate.
             </p>
             <div class="gallery-grid">
               <video class="zoomable-media" controls preload="metadata" playsinline src="./adaptive-diffusion-posterior-sampling/bfs_predicted_mask_50.mp4"></video>
-              <img class="zoomable-media" src="./adaptive-diffusion-posterior-sampling/different_sampling.png" alt="Sampling comparison figure" loading="lazy">
+              <img class="zoomable-media" src="./adaptive-diffusion-posterior-sampling/different_sampling.png" alt="Comparison of sampling strategies for turbulent flow forecasting" loading="lazy">
             </div>
             <div class="project-actions">
-              <a
-                href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:8d8msizDQcsC"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Scholar
-              </a>
+              <a href="https://arxiv.org/abs/2603.12635" target="_blank" rel="noreferrer">arXiv</a>
+              <a href="https://github.com/ISCLPurdue/chaos_gen" target="_blank" rel="noreferrer">Code</a>
             </div>
           </article>
 
           <article class="detail-card reveal" id="differentiable-turbulence">
             <div class="detail-header">
-              <p class="project-topline">2025 · Physical Review Fluids</p>
-              <h2>Differentiable Turbulence</h2>
+              <p class="project-topline">2025 &middot; Physical Review Fluids</p>
+              <h2><a href="https://doi.org/10.1103/PhysRevFluids.10.024605" target="_blank" rel="noreferrer">Differentiable Turbulence</a></h2>
               <p class="detail-paper">
                 Differentiable turbulence: Closure as a partial differential equation constrained optimization
               </p>
+              <p class="detail-authors">Varun Shankar, <strong>Dibyajyoti Chakraborty</strong>, Venkatasubramanian Viswanathan, Romit Maulik</p>
             </div>
             <p class="detail-copy">
-              The paper addresses the challenge of learning subgrid-scale closures that remain useful
-              when embedded inside a turbulence solver, rather than only matching offline targets. It
-              uses an end-to-end differentiable LES setup with physics-inspired neural architectures for
-              two-dimensional turbulence.
+              Coarse-grained turbulence simulations (LES) need sub-grid closure models, and closures learned
+              offline often fail once embedded inside a real solver. This work trains neural closures
+              <strong>end-to-end through a differentiable LES solver</strong>, framing closure modeling as a
+              PDE-constrained optimization with physics-inspired architectures for two-dimensional
+              turbulence.
             </p>
             <p class="detail-copy">
-              The results show that small-scale nonlocal information is especially important for SGS
-              modeling, while larger-scale features improve pointwise accuracy. The broader conclusion
-              is that differentiable solver-in-the-loop training can produce closures that generalize
-              across Reynolds numbers and forcing conditions, with uncertainty quantified through
-              ensembles.
+              Solver-in-the-loop (a-posteriori) training produces sub-grid stress models that are more
+              accurate and more generalizable than offline learning, holding up across Reynolds numbers and
+              forcing conditions. The analysis also shows small-scale nonlocal information matters most for
+              SGS modeling, while larger-scale features improve pointwise accuracy.
             </p>
             <div class="gallery-grid">
-              <img class="zoomable-media" src="./differentiable-turbulence/DE_Closure.gif" alt="Animated differentiable turbulence closure visualization" loading="lazy">
-              <img class="zoomable-media" src="./differentiable-turbulence/DT_schematic.png" alt="Differentiable turbulence schematic" loading="lazy">
-              <img class="zoomable-media" src="./differentiable-turbulence/DNS_1-1.png" alt="DNS turbulence figure" loading="lazy">
+              <img class="zoomable-media" src="./differentiable-turbulence/DE_Closure.gif" alt="Animated vorticity evolution of the learned closure model" loading="lazy">
+              <img class="zoomable-media" src="./differentiable-turbulence/DT_schematic.png" alt="Differentiable turbulence training schematic" loading="lazy">
+              <img class="zoomable-media" src="./differentiable-turbulence/DNS_1-1.png" alt="Direct numerical simulation vorticity field" loading="lazy">
             </div>
             <div class="project-actions">
-              <a
-                href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:86PQX7AUzd4C"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Scholar
-              </a>
+              <a href="https://arxiv.org/abs/2307.03683" target="_blank" rel="noreferrer">arXiv</a>
+              <a href="https://doi.org/10.1103/PhysRevFluids.10.024605" target="_blank" rel="noreferrer">Journal (DOI)</a>
             </div>
           </article>
 
           <article class="detail-card reveal" id="mowe">
             <div class="detail-header">
-              <p class="project-topline">2025 · arXiv</p>
-              <h2>MoWE: A Mixture of Weather Experts</h2>
+              <p class="project-topline">2025 &middot; arXiv preprint &middot; with NVIDIA</p>
+              <h2><a href="https://arxiv.org/abs/2509.09052" target="_blank" rel="noreferrer">MoWE: A Mixture of Weather Experts</a></h2>
               <p class="detail-paper">MoWE: A Mixture of Weather Experts</p>
+              <p class="detail-authors"><strong>Dibyajyoti Chakraborty</strong>, Romit Maulik, Peter Harrington, Dallas Foster, Mohammad Amin Nabian, Sanjay Choudhry</p>
             </div>
             <p class="detail-copy">
-              MoWE introduces a mixture-of-experts framework that does not train a completely new
-              forecaster from scratch. Instead, it combines the outputs of existing weather models
-              using a Vision Transformer-based gating network that learns weights at each grid point.
+              AI weather models have hit a performance plateau, so instead of training yet another
+              forecaster from scratch, MoWE trains a lightweight <strong>Vision Transformer gating
+              network</strong> that blends the outputs of existing expert models &mdash; FCN3, Aurora,
+              Pangu &mdash; with adaptive weights at each grid point and forecast lead time.
             </p>
             <p class="detail-copy">
-              The results show a deterministic forecast that outperforms any individual expert in RMSE,
-              with the paper reporting improvements of up to about 10% over the strongest AI weather
-              model at a two-day lead time. The main conclusion is that intelligently combining strong
-              existing models can be both more accurate and more compute-efficient than retraining a new
-              large weather model from scratch.
+              The combined forecast beats every individual model, cutting RMSE by up to
+              <strong>10% versus the best AI weather model</strong> at a 48-hour horizon at a fraction of
+              the compute of training a new expert. Developed during my internship at NVIDIA; the
+              implementation ships with NVIDIA's PhysicsNeMo and Earth2Studio libraries.
             </p>
             <div class="gallery-grid">
-              <img class="zoomable-media" src="./mowe-mixture-of-weather-experts/wb2_compare_z850.png" alt="Weather comparison figure" loading="lazy">
-              <img class="zoomable-media" src="./mowe-mixture-of-weather-experts/base_init_t2m_ic_0_states_weights.png" alt="Expert weight figure" loading="lazy">
-              <img class="zoomable-media" src="./mowe-mixture-of-weather-experts/swin_huge_prob_vs_fcn3_crps_scorecard.png" alt="Forecast scorecard figure" loading="lazy">
+              <img class="zoomable-media" src="./mowe-mixture-of-weather-experts/mowe_diagram.png" alt="MoWE architecture: expert forecasts combined by a Vision Transformer gating network" loading="lazy">
+              <img class="zoomable-media" src="./mowe-mixture-of-weather-experts/wb2_compare_z850.png" alt="WeatherBench2 comparison at 850 hPa geopotential" loading="lazy">
+              <img class="zoomable-media" src="./mowe-mixture-of-weather-experts/base_init_t2m_ic_0_states_weights.png" alt="Learned expert weights for 2m temperature" loading="lazy">
+              <img class="zoomable-media" src="./mowe-mixture-of-weather-experts/swin_huge_prob_vs_fcn3_crps_scorecard.png" alt="CRPS scorecard for the probabilistic MoWE variant" loading="lazy">
             </div>
             <div class="project-actions">
-              <a
-                href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:kh2fBNsKQNwC"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Scholar
-              </a>
+              <a href="https://arxiv.org/abs/2509.09052" target="_blank" rel="noreferrer">arXiv</a>
+              <a href="https://github.com/NVIDIA/physicsnemo/tree/main/examples/weather/mixture_of_experts" target="_blank" rel="noreferrer">Code (PhysicsNeMo)</a>
             </div>
           </article>
 
           <article class="detail-card reveal" id="divide-and-conquer">
             <div class="detail-header">
-              <p class="project-topline">2024 · Computer Methods in Applied Mechanics and Engineering</p>
-              <h2>Divide and Conquer for Chaotic Dynamics</h2>
+              <p class="project-topline">2024 &middot; Computer Methods in Applied Mechanics and Engineering</p>
+              <h2><a href="https://doi.org/10.1016/j.cma.2024.117442" target="_blank" rel="noreferrer">Divide and Conquer for Chaotic Dynamics</a></h2>
               <p class="detail-paper">
                 Divide and conquer: Learning chaotic dynamical systems with multistep penalty neural ordinary differential equations
               </p>
+              <p class="detail-authors"><strong>Dibyajyoti Chakraborty</strong>, Seung Whan Chung, Troy Arcomano, Romit Maulik</p>
             </div>
             <p class="detail-copy">
-              Chaotic dynamics are notoriously hard to learn with neural ODEs because training becomes
-              highly non-convex and gradients can grow unstable over long trajectories. This paper
-              addresses that by breaking trajectories into non-overlapping windows and penalizing
-              discontinuities between predicted segments.
+              Training neural ODEs on chaotic systems breaks down because tiny errors grow exponentially
+              and the loss landscape becomes intractably non-convex over long trajectories. The
+              <strong>multistep penalty (MP)</strong> approach splits training trajectories into
+              non-overlapping windows and penalizes discontinuities between predicted segments, keeping
+              optimization tractable while still teaching the model long-horizon behavior.
             </p>
             <p class="detail-copy">
-              The method is evaluated on Lorenz, Kuramoto-Sivashinsky, Kolmogorov flow, and ERA5
-              atmosphere data, where it delivers reliable short-term forecasts together with improved
-              invariant statistics. The conclusion is that trajectory windowing and multistep penalties
-              make NODE training substantially more practical for chaotic systems.
+              Evaluated on the Lorenz equations, Kuramoto&ndash;Sivashinsky, Kolmogorov flow, and ERA5
+              atmospheric data, MP-NODE delivers reliable short-term forecasts together with improved
+              invariant statistics &mdash; at far lower cost than alternatives like least-squares shadowing.
             </p>
             <div class="gallery-grid">
-              <img class="zoomable-media" src="./divide-and-conquer-chaotic-dynamics/Lorenz_comb.png" alt="Lorenz system comparison figure" loading="lazy">
-              <img class="zoomable-media" src="./divide-and-conquer-chaotic-dynamics/MP_diagram-1.png" alt="Multistep penalty diagram" loading="lazy">
-              <img class="zoomable-media" src="./divide-and-conquer-chaotic-dynamics/true_day1.png" alt="Day one forecast figure" loading="lazy">
+              <img class="zoomable-media" src="./divide-and-conquer-chaotic-dynamics/Lorenz_comb.png" alt="Lorenz system trajectory comparison" loading="lazy">
+              <img class="zoomable-media" src="./divide-and-conquer-chaotic-dynamics/MP_diagram-1.png" alt="Multistep penalty optimization diagram" loading="lazy">
+              <img class="zoomable-media" src="./divide-and-conquer-chaotic-dynamics/true_day1.png" alt="Day-one ERA5 forecast comparison" loading="lazy">
             </div>
             <div class="project-actions">
-              <a
-                href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;oe=ASCII&amp;user=dQKZrPQAAAAJ&amp;citation_for_view=dQKZrPQAAAAJ:anf4URPfarAC"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Scholar
-              </a>
+              <a href="https://arxiv.org/abs/2407.00568" target="_blank" rel="noreferrer">arXiv</a>
+              <a href="https://doi.org/10.1016/j.cma.2024.117442" target="_blank" rel="noreferrer">Journal (DOI)</a>
+            </div>
+          </article>
+
+          <article class="detail-card reveal" id="improved-multistep-penalty">
+            <div class="detail-header">
+              <p class="project-topline">2024 &middot; CASML &middot; First Prize, Best Paper Award</p>
+              <h2><a href="https://arxiv.org/abs/2410.05572" target="_blank" rel="noreferrer">Multistep Penalty Losses for Neural Operators</a></h2>
+              <p class="detail-paper">Improved deep learning of chaotic dynamical systems with multistep penalty losses</p>
+              <p class="detail-authors"><strong>Dibyajyoti Chakraborty</strong>, Seung Whan Chung, Ashesh Chattopadhyay, Romit Maulik</p>
+            </div>
+            <p class="detail-copy">
+              This follow-up extends multistep penalty optimization beyond neural ODEs to modern
+              architectures such as <strong>Fourier Neural Operators and UNets</strong>, turning MP into a
+              general-purpose loss for autoregressive forecasting of chaotic dynamics. It won the First
+              Prize Best Paper Award at the Conference on Applied AI and Scientific Machine Learning
+              (CASML) 2024.
+            </p>
+            <p class="detail-copy">
+              On 2D turbulence and ocean dynamics, MP-trained operators produce more accurate and more
+              stable long-term predictions than standard training, confirming that penalized local
+              discontinuities help across architectures.
+            </p>
+            <div class="gallery-grid">
+              <img class="zoomable-media" src="./improved-multistep-penalty/mp_losses_fig1.png" alt="Multistep penalty loss applied to neural operator training" loading="lazy">
+              <img class="zoomable-media" src="./improved-multistep-penalty/mp_losses_fig2.jpg" alt="Forecast comparison for models trained with multistep penalty losses" loading="lazy">
+            </div>
+            <div class="project-actions">
+              <a href="https://arxiv.org/abs/2410.05572" target="_blank" rel="noreferrer">arXiv</a>
+            </div>
+          </article>
+        </section>
+
+        <section class="section-intro reveal">
+          <p class="eyebrow">More Research</p>
+          <h2>Collaborations &amp; recent preprints</h2>
+          <p>Work led with collaborators at Penn State, Purdue, Michigan State, and UC Santa Cruz.</p>
+        </section>
+
+        <section class="detail-stack">
+          <article class="detail-card reveal" id="hypersonic-boundary-layer">
+            <div class="detail-header">
+              <p class="project-topline">2026 &middot; arXiv preprint</p>
+              <h2><a href="https://arxiv.org/abs/2606.15023" target="_blank" rel="noreferrer">Hypersonic Boundary Layer Reconstruction</a></h2>
+              <p class="detail-paper">Multiscale hypersonic boundary layer reconstruction via spectral binning and subdomain-wise conditional diffusion</p>
+              <p class="detail-authors">Hojin Kim, <strong>Dibyajyoti Chakraborty</strong>, Takahiko Toki, Carlo Scalo, Romit Maulik</p>
+            </div>
+            <p class="detail-copy">
+              Measuring near-wall turbulence in hypersonic flows is extremely difficult. A conditional
+              diffusion model with overlapping subdomains and a spectral-binning loss reconstructs full
+              near-wall velocity, density, pressure, and temperature fields from top-wall observations
+              alone &mdash; matching DNS statistics and small-scale structures across Mach 6&ndash;8 with
+              uncertainty estimates.
+            </p>
+            <div class="gallery-grid">
+              <img class="zoomable-media" src="./hypersonic-boundary-layer/couette_iso.jpg" alt="Isosurfaces of turbulent structures in hypersonic Couette flow" loading="lazy">
+              <img class="zoomable-media" src="./hypersonic-boundary-layer/slice_m6_volume.jpg" alt="Reconstructed flow slices at Mach 6" loading="lazy">
+            </div>
+            <div class="project-actions">
+              <a href="https://arxiv.org/abs/2606.15023" target="_blank" rel="noreferrer">arXiv</a>
+            </div>
+          </article>
+
+          <article class="detail-card reveal" id="solver-aware-closures">
+            <div class="detail-header">
+              <p class="project-topline">2026 &middot; arXiv preprint</p>
+              <h2><a href="https://arxiv.org/abs/2604.23874" target="_blank" rel="noreferrer">Solver-Aware Turbulence Closures</a></h2>
+              <p class="detail-paper">Deep learning of solver-aware turbulence closures from nudged LES dynamics</p>
+              <p class="detail-authors">Ashwin Suriyanarayanan, <strong>Dibyajyoti Chakraborty</strong>, Romit Maulik</p>
+            </div>
+            <p class="detail-copy">
+              ML turbulence closures either go unstable when trained offline or require expensive
+              backpropagation through the solver when trained online. Nudging (continuous data
+              assimilation) records a stabilizing correction signal from sparse DNS observations, and a
+              neural closure trained on it deploys stably in 2D and 3D turbulence &mdash; no solver
+              modification needed, with the learned correction tracking each numerical scheme's
+              discretization error.
+            </p>
+            <div class="gallery-grid">
+              <img class="zoomable-media" src="./solver-aware-closures/nudging_schematic.jpg" alt="Schematic of closure learning from nudged LES dynamics" loading="lazy">
+              <img class="zoomable-media" src="./solver-aware-closures/field_viz.jpg" alt="Field visualizations across numerical schemes" loading="lazy">
+            </div>
+            <div class="project-actions">
+              <a href="https://arxiv.org/abs/2604.23874" target="_blank" rel="noreferrer">arXiv</a>
+            </div>
+          </article>
+
+          <article class="detail-card reveal" id="climate-downscaling">
+            <div class="detail-header">
+              <p class="project-topline">2026 &middot; arXiv preprint</p>
+              <h2><a href="https://arxiv.org/abs/2602.13416" target="_blank" rel="noreferrer">Diffusion-Based Climate Downscaling</a></h2>
+              <p class="detail-paper">High-resolution climate projections using diffusion-based downscaling of a lightweight climate emulator</p>
+              <p class="detail-authors">Haiwen Guan, <strong>Dibyajyoti Chakraborty</strong>, Moein Darman, Troy Arcomano, Ashesh Chattopadhyay, Romit Maulik</p>
+            </div>
+            <p class="detail-copy">
+              Lightweight AI climate emulators like LUCIE run stably for decades but are too coarse
+              (~300&nbsp;km) for regional impact studies. Diffusion-based generative downscaling sharpens
+              LUCIE output to ~25&nbsp;km, preserving the emulator's large-scale dynamics while reproducing
+              accurate fine-scale climate statistics against ERA5.
+            </p>
+            <div class="gallery-grid">
+              <img class="zoomable-media" src="./climate-downscaling/downscaling_fig1.png" alt="Diffusion-based downscaling pipeline for the LUCIE climate emulator" loading="lazy">
+              <img class="zoomable-media" src="./climate-downscaling/downscaling_fig2.jpg" alt="Downscaled fields compared against ERA5" loading="lazy">
+            </div>
+            <div class="project-actions">
+              <a href="https://arxiv.org/abs/2602.13416" target="_blank" rel="noreferrer">arXiv</a>
+            </div>
+          </article>
+
+          <article class="detail-card reveal" id="sc3d-causal-discovery">
+            <div class="detail-header">
+              <p class="project-topline">2026 &middot; arXiv preprint</p>
+              <h2><a href="https://arxiv.org/abs/2602.02830" target="_blank" rel="noreferrer">SC3D: Differentiable Causal Discovery</a></h2>
+              <p class="detail-paper">SC3D: Dynamic and differentiable causal discovery for temporal and instantaneous graphs</p>
+              <p class="detail-authors">Sourajit Das, <strong>Dibyajyoti Chakraborty</strong>, Romit Maulik</p>
+            </div>
+            <p class="detail-copy">
+              Recovering which variables in a multivariate time series cause which others &mdash; across
+              time lags and instantaneously &mdash; faces a combinatorial explosion of candidate graphs.
+              SC3D prunes candidate edges via node-wise prediction, then refines them with a
+              sparsity-regularized likelihood and acyclicity constraint, beating existing baselines on
+              synthetic, chaotic, nonstationary, and real-world data.
+            </p>
+            <div class="gallery-grid">
+              <img class="zoomable-media" src="./sc3d-causal-discovery/sc3d_pipeline.png" alt="SC3D two-stage causal discovery pipeline" loading="lazy">
+              <img class="zoomable-media" src="./sc3d-causal-discovery/shd_vs_d.png" alt="Structural Hamming distance versus dimensionality across methods" loading="lazy">
+            </div>
+            <div class="project-actions">
+              <a href="https://arxiv.org/abs/2602.02830" target="_blank" rel="noreferrer">arXiv</a>
+            </div>
+          </article>
+
+          <article class="detail-card reveal" id="weak-penalty-neural-ode">
+            <div class="detail-header">
+              <p class="project-topline">2025 &middot; arXiv preprint</p>
+              <h2><a href="https://arxiv.org/abs/2511.06609" target="_blank" rel="noreferrer">Weak Penalty Neural ODE</a></h2>
+              <p class="detail-paper">A weak penalty neural ODE for learning chaotic dynamics from noisy time series</p>
+              <p class="detail-authors">Xuyang Li, John Harlim, <strong>Dibyajyoti Chakraborty</strong>, Romit Maulik</p>
+            </div>
+            <p class="detail-copy">
+              Neural ODEs trained on noisy measurements of chaotic systems become unstable because small
+              errors grow exponentially. WP-NODE adds a weak-form (integral) penalty that acts like a noise
+              filter &mdash; a solver-agnostic, computationally efficient method that delivers accurate
+              short-term forecasts and preserves long-term statistics on Lorenz-63, Lorenz-96,
+              Kuramoto&ndash;Sivashinsky, and ERA5 data.
+            </p>
+            <div class="gallery-grid">
+              <img class="zoomable-media" src="./weak-penalty-neural-ode/wpnode_fig1.png" alt="Weak penalty neural ODE method overview" loading="lazy">
+              <img class="zoomable-media" src="./weak-penalty-neural-ode/wpnode_fig2.png" alt="Forecast results on benchmark chaotic systems" loading="lazy">
+            </div>
+            <div class="project-actions">
+              <a href="https://arxiv.org/abs/2511.06609" target="_blank" rel="noreferrer">arXiv</a>
             </div>
           </article>
         </section>
       </main>
 
       <footer class="site-footer reveal">
-        <p>Built as a static GitHub Pages site.</p>
+        <p>&copy; 2026 Dibyajyoti Chakraborty</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://scholar.google.co.in/citations?user=dQKZrPQAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
+          <a href="https://orcid.org/0000-0001-9844-1020" target="_blank" rel="noreferrer">ORCID</a>
+          <a href="https://github.com/Dibyajyoti-Chakraborty" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/dibyajyoti-chakraborty-296706164/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </nav>
       </footer>
     </div>
 
